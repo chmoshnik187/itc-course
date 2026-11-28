@@ -1,7 +1,7 @@
 {
   "name": "itc-course-desktop",
   "productName": "Сети и Linux с нуля",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Понятный офлайн-курс по сетям и Linux с локальным прогрессом",
   "main": "main.js",
   "author": "chmoshnik187",
@@ -31,10 +31,11 @@
   "scripts": {
     "start": "electron .",
     "test": "electron . --test",
-    "package": "electron-packager . ITC-Course --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/icon.ico --asar --app-version=1.1.0 --ignore=\"^/(dist|node_modules)($|/)\""
+    "package": "electron-packager . ITC-Course --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/icon.ico --asar --app-version=1.2.0 --ignore=\"^/(dist|node_modules)($|/)\""
   },
   "devDependencies": {
     "electron": "45.5.0",
     "@electron/packager": "20.3.1"
   }
 }
+

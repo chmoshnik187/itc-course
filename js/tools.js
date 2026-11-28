@@ -41,32 +41,32 @@
 
   const PACKET_STEPS = [
     {
-      icon: '💻', name: 'Приложение',
+      icon: '01', name: 'Приложение',
       title: 'Ты открываешь сайт',
       text: 'Браузер понимает: «Нужна главная страница». Он ещё не знает, где сервер, и пока просто готовит запрос.'
     },
     {
-      icon: '📖', name: 'DNS',
+      icon: '02', name: 'DNS',
       title: 'Имя превращается в IP',
       text: 'DNS — телефонная книга интернета. По имени `ya.ru` он находит IP-адрес сервера. Теперь понятно, куда идти.'
     },
     {
-      icon: '🤝', name: 'TCP',
+      icon: '03', name: 'TCP',
       title: 'Устанавливается соединение',
       text: 'TCP договаривается с сервером о соединении и выбирает порт 443. Это как позвонить и сказать: «Алло, я к вам по делу».'
     },
     {
-      icon: '📦', name: 'IP',
+      icon: '04', name: 'IP',
       title: 'Появляется пакет',
       text: 'Данные заворачиваются в пакет. На нём пишут IP отправителя и получателя. Роутер смотрит адрес и решает, куда передать пакет.'
     },
     {
-      icon: '📶', name: 'Wi-Fi / кабель',
+      icon: '05', name: 'Wi-Fi / кабель',
       title: 'Пакет уходит из дома',
       text: 'В локальной сети пакет едет по Wi-Fi или кабелю до роутера, потом к провайдеру. Здесь работают MAC-адреса и физика.'
     },
     {
-      icon: '🖥️', name: 'Сервер',
+      icon: '06', name: 'Сервер',
       title: 'Сервер отвечает',
       text: 'Сервер получает запрос и отправляет страницу обратно. Путь повторяется в обратную сторону, и браузер рисует сайт.'
     }
@@ -74,7 +74,7 @@
 
   function packetWidgetHTML() {
     return '<div class="widget" data-widget="packet">' +
-      '<div class="widget-head">🧭 Путь пакета — нажми «Дальше»</div>' +
+      '<div class="widget-head">Путь пакета — нажми «Дальше»</div>' +
       '<div class="widget-body">' +
         '<div class="packet-track">' +
           PACKET_STEPS.map((s, i) =>
@@ -150,7 +150,7 @@
       '<div class="tool-hero">' +
         '<div><div class="eyebrow">Тренажёр</div><h1 class="page-title">Порты и службы</h1>' +
         '<p class="page-sub">10 вопросов за раунд. Сначала думай, потом отвечай — ошибки тоже запоминаются, если разобрать их сразу.</p></div>' +
-        '<div class="tool-ico">🚪</div>' +
+        '<div class="tool-ico">ПТ</div>' +
       '</div>' +
       '<div class="card pt-card">' +
         '<div class="pt-top">' +
@@ -170,7 +170,7 @@
         '<div class="pt-feedback" id="ptFeedback"></div>' +
         '<div class="center"><button class="btn btn-primary" type="button" id="ptNext" disabled>Далее →</button></div>' +
       '</div>' +
-      '<details class="step" style="margin-top:18px"><summary><span class="num">📖</span><span>Таблица портов — подсмотреть</span><span class="plus">+</span></summary>' +
+      '<details class="step" style="margin-top:18px"><summary><span class="num">#</span><span>Таблица портов — подсмотреть</span><span class="plus">+</span></summary>' +
         '<div class="step-body" style="padding-left:16px">' + portTableHTML() + '</div></details>' +
     '</div>';
   }
@@ -360,7 +360,7 @@
     let opts = '';
     for (let p = 8; p <= 32; p++) opts += '<option value="' + p + '"' + (p === 26 ? ' selected' : '') + '>/' + p + '</option>';
     return '<div class="widget" data-widget="subnet">' +
-      '<div class="widget-head">🧮 Калькулятор подсети</div>' +
+      '<div class="widget-head">Калькулятор подсети</div>' +
       '<div class="widget-body">' +
         '<div class="w-row">' +
           '<div class="field"><label>IP-адрес</label><input class="input sn-ip" value="192.168.1.130" spellcheck="false" inputmode="numeric"></div>' +
@@ -424,7 +424,7 @@
       '<div class="tool-hero">' +
         '<div><div class="eyebrow">Тренажёр</div><h1 class="page-title">Подсети и маски</h1>' +
         '<p class="page-sub">Считай адрес сети, broadcast и число хостов. Калькулятор помогает проверить себя, но сначала попробуй вручную.</p></div>' +
-        '<div class="tool-ico">🧮</div>' +
+        '<div class="tool-ico">ПС</div>' +
       '</div>' +
       subnetWidgetHTML() +
       '<div class="card" id="snTrainer" style="margin-top:18px">' +
@@ -573,7 +573,7 @@
   function permWidgetHTML() {
     const who = [['u', 'Владелец'], ['g', 'Группа'], ['o', 'Остальные']];
     return '<div class="widget" data-widget="permissions">' +
-      '<div class="widget-head">🔐 Симулятор прав доступа</div>' +
+      '<div class="widget-head">Симулятор прав доступа</div>' +
       '<div class="widget-body">' +
         '<div class="w-row" style="margin-bottom:14px">' +
           '<div class="field"><label>Объект</label><select class="input perm-type"><option value="file">Файл</option><option value="dir">Каталог</option></select></div>' +
@@ -670,7 +670,7 @@
     if (name === 'ports-link') {
       return '<div class="card" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-color:rgba(56,189,248,.25)">' +
         '<div style="display:flex;gap:12px;align-items:center">' +
-          '<div class="mc-ico">🚪</div>' +
+          '<div class="mc-ico">ПТ</div>' +
           '<div><h3 style="font-size:14.5px">Потренировать порты</h3><div class="small muted">10 вопросов, два режима, разбор ошибок</div></div>' +
         '</div>' +
         '<a class="btn btn-primary btn-sm" href="#/ports">Открыть тренажёр →</a>' +
@@ -694,7 +694,7 @@
       '<div class="tool-hero">' +
         '<div><div class="eyebrow">Память</div><h1 class="page-title">Карточки</h1>' +
         '<p class="page-sub">Вспомни ответ, переверни карточку и честно отметь: знаю или нет. Неизвестные карточки будут возвращаться в следующих сессиях.</p></div>' +
-        '<div class="tool-ico">🧠</div>' +
+        '<div class="tool-ico">КР</div>' +
       '</div>' +
       '<div class="pill-row" id="fcTags" style="margin-bottom:16px">' +
         tags.map(t => '<button class="btn btn-sm' + (t === 'Все' ? ' btn-primary' : '') + '" type="button" data-tag="' + esc(t) + '">' + esc(t) + '</button>').join('') +
@@ -743,7 +743,7 @@
       if (!reviewAll) idx = idx.filter(i => !known.has(i));
       if (!idx.length) {
         deck = [];
-        qEl.textContent = 'Все карточки этой темы уже отмечены как известные 🎉';
+        qEl.textContent = 'Все карточки этой темы уже отмечены как известные';
         aEl.textContent = 'Можно повторить их ещё раз — память любит повторение.';
         tagEl.textContent = tag;
         counter.textContent = 'Всё знакомо';
@@ -856,7 +856,7 @@
       '<div class="tool-hero">' +
         '<div><div class="eyebrow">Песочница</div><h1 class="page-title">Виртуальный терминал</h1>' +
         '<p class="page-sub">Безопасная Linux-песочница: файлы, права, диски, порты. Всё понарошку, но команды настоящие. Выполняй задания ниже — они отмечаются автоматически.</p></div>' +
-        '<div class="tool-ico">⌨️</div>' +
+        '<div class="tool-ico">&gt;_</div>' +
       '</div>' +
       '<div id="terminalHost"></div>' +
     '</div>';

@@ -11,8 +11,11 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+  function stripEmoji(s) {
+    return String(s == null ? '' : s).replace(/\p{Extended_Pictographic}\uFE0F?/gu, '');
+  }
   function fmt(s) {
-    let out = esc(s);
+    let out = esc(stripEmoji(s));
     out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
     out = out.replace(/\n/g, '<br>');

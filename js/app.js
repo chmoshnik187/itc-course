@@ -220,7 +220,7 @@
     const el = document.getElementById('toast');
     if (!el) return;
     el.className = 'toast show ' + (kind || '');
-    el.innerHTML = '<span class="t-ico">' + (kind === 'warn' ? '⚠️' : '✓') + '</span><span>' + esc(msg) + '</span>';
+    el.innerHTML = '<span class="t-ico">' + (kind === 'warn' ? '!' : '✓') + '</span><span>' + esc(msg) + '</span>';
     clearTimeout(toast._t);
     toast._t = setTimeout(() => { el.className = 'toast ' + (kind || ''); }, 2800);
   }
@@ -251,23 +251,23 @@
       const items = LESSONS.filter(l => l.module === key).map(l => {
         const active = currentRoute.name === 'lesson' && currentRoute.arg === l.id;
         return '<a class="nav-item ' + (active ? 'active ' : '') + (isDone(l.id) ? 'done' : '') + '" href="#/lesson/' + l.id + '">' +
-          '<span class="ni-ico">' + (isDone(l.id) ? '✅' : l.icon) + '</span>' +
+          '<span class="ni-ico">' + String(l.num).padStart(2, '0') + '</span>' +
           '<span class="ni-txt">' + esc(l.title) + '</span>' +
-          '<span class="ni-num">' + (isDone(l.id) ? '✓' : l.num) + '</span>' +
+          '<span class="ni-num">' + (isDone(l.id) ? '✓' : '') + '</span>' +
         '</a>';
       }).join('');
-      return '<div class="nav-group"><div class="nav-group-title">' + m.icon + ' ' + m.title + '</div>' + items + '</div>';
+      return '<div class="nav-group"><div class="nav-group-title">' + m.title + '</div>' + items + '</div>';
     }).join('');
 
     const tools = [
-      ['glossary', '📖', 'Словарь простыми словами'],
-      ['ports', '🚪', 'Тренажёр портов'],
-      ['subnet', '🧮', 'Подсети и маски'],
-      ['terminal', '⌨️', 'Виртуальный терминал'],
-      ['cards', '🧠', 'Карточки'],
-      ['exam', '🏁', 'Финальный тест'],
-      ['cheat', '📋', 'Шпаргалка'],
-      ['plan', '🗓️', 'План на 14 дней']
+      ['glossary', 'СЛ', 'Словарь простыми словами'],
+      ['ports', 'ПТ', 'Тренажёр портов'],
+      ['subnet', 'ПС', 'Подсети и маски'],
+      ['terminal', '>_', 'Виртуальный терминал'],
+      ['cards', 'КР', 'Карточки'],
+      ['exam', 'Т?', 'Финальный тест'],
+      ['cheat', 'ШП', 'Шпаргалка'],
+      ['plan', '14', 'План на 14 дней']
     ].map(t =>
       '<a class="nav-item ' + (currentRoute.name === t[0] ? 'active' : '') + '" href="#/' + t[0] + '">' +
         '<span class="ni-ico">' + t[1] + '</span><span class="ni-txt">' + t[2] + '</span>' +
@@ -276,8 +276,8 @@
 
     sb.innerHTML =
       '<div class="brand">' +
-        '<div class="brand-mark">🛰️</div>' +
-        '<div><div class="brand-title">Сети и Linux</div><div class="brand-sub">понятный курс для себя</div></div>' +
+        '<div class="brand-mark">К</div>' +
+        '<div><div class="brand-title">Сети и Linux</div><div class="brand-sub">конспект для себя</div></div>' +
       '</div>' +
       '<div class="side-progress">' +
         '<div class="side-progress-top"><span>Прогресс курса</span><b>' + done + ' / ' + total + '</b></div>' +
@@ -286,7 +286,7 @@
       '</div>' +
       '<div class="nav-group"><div class="nav-group-title">Обзор</div>' +
         '<a class="nav-item ' + (currentRoute.name === 'progress' ? 'active' : '') + '" href="#/progress">' +
-          '<span class="ni-ico">📊</span><span class="ni-txt">Мой прогресс</span><span class="ni-num">' + todayCount() + '/' + (state.dailyGoal || 5) + '</span>' +
+          '<span class="ni-ico">ПР</span><span class="ni-txt">Мой прогресс</span><span class="ni-num">' + todayCount() + '/' + (state.dailyGoal || 5) + '</span>' +
         '</a>' +
       '</div>' +
       lessonGroup +
@@ -339,9 +339,9 @@
         '<div class="crumb">' + crumb + '</div>' +
       '</div>' +
       '<div class="tb-right">' +
-        (DESKTOP ? '<span class="chip desktop-chip hide-mobile" title="Прогресс хранится в файле на компьютере">💾 <b>локально</b></span>' : '') +
-        '<span class="chip flame hide-mobile">🔥 <b>' + (state.streak || 0) + '</b> дн.</span>' +
-        '<span class="chip">⭐ <b>' + state.xp + '</b> XP</span>' +
+        (DESKTOP ? '<span class="chip desktop-chip hide-mobile" title="Прогресс хранится в файле на компьютере">локально</span>' : '') +
+        '<span class="chip flame hide-mobile">серия <b>' + (state.streak || 0) + '</b> дн.</span>' +
+        '<span class="chip">XP <b>' + state.xp + '</b></span>' +
       '</div>';
 
     const btn = tb.querySelector('#menuBtn');
@@ -361,7 +361,7 @@
   }
 
   /* ---------- blocks ---------- */
-  const NOTE_ICONS = { tip: '💡', mnemonic: '🧠', warn: '⚠️', work: '🛠️', danger: '⛔' };
+  const NOTE_LABELS = { tip: 'СОВЕТ', mnemonic: 'ЗАПОМНИ', warn: 'ВАЖНО', work: 'ПРАКТИКА', danger: 'ОСТОРОЖНО' };
 
   function renderBlock(b) {
     if (!b) return '';
@@ -379,7 +379,7 @@
           '<ol>' + b.items.map(i => '<li>' + fmt(i) + '</li>').join('') + '</ol></div>';
       case 'note':
         return '<div class="callout ' + (b.kind || 'tip') + '">' +
-          '<div class="c-ico">' + (NOTE_ICONS[b.kind] || '💡') + '</div>' +
+          '<div class="c-label">' + (NOTE_LABELS[b.kind] || 'ЗАМЕТКА') + '</div>' +
           '<div class="c-body">' + (b.h ? '<span class="c-title">' + fmt(b.h) + '</span>' : '') +
             '<p>' + fmt(b.text) + '</p></div></div>';
       case 'table':
@@ -412,7 +412,7 @@
           ).join('') + '</div>';
       case 'practice':
         return '<div class="practice-box">' +
-          '<div class="practice-box-head"><span>🧪</span><h4>' + fmt(b.h || 'Сделай сам') + '</h4></div>' +
+          '<div class="practice-box-head"><span class="pb-mark">+</span><h4>' + fmt(b.h || 'Сделай сам') + '</h4></div>' +
           '<ul>' + (b.items || []).map(i => '<li>' + fmt(i) + '</li>').join('') + '</ul>' +
         '</div>';
       case 'widget':
@@ -473,27 +473,27 @@
       '</div>';
     }).join('');
 
-    const modules = Object.keys(MODULES).map(key => {
+    const modules = Object.keys(MODULES).map((key, idx) => {
       const m = MODULES[key];
       const ls = LESSONS.filter(l => l.module === key);
       const d = ls.filter(l => isDone(l.id)).length;
       const p = ls.length ? Math.round((d / ls.length) * 100) : 0;
       const target = ls.find(l => !isDone(l.id)) || ls[0];
       return '<a class="card hover module-card" href="#/lesson/' + target.id + '" style="text-decoration:none;color:inherit">' +
-        '<div class="mc-top"><div class="mc-ico ' + m.cls + '">' + m.icon + '</div><span class="mc-pct">' + d + ' / ' + ls.length + '</span></div>' +
+        '<div class="mc-top"><div class="mc-ico ' + m.cls + '">' + String(idx + 1).padStart(2, '0') + '</div><span class="mc-pct">' + d + ' / ' + ls.length + '</span></div>' +
         '<h3>' + m.title + '</h3><p>' + m.desc + '</p>' +
         '<div class="mc-bar"><i style="width:' + p + '%"></i></div>' +
       '</a>';
     }).join('');
 
     const tools = [
-      ['glossary', '📖', 'Словарь', 'Все термины простыми словами'],
-      ['ports', '🚪', 'Порты и службы', 'Тренажёр на скорость: 27 служб'],
-      ['subnet', '🧮', 'Подсети', 'Калькулятор и задачи на маски'],
-      ['terminal', '⌨️', 'Терминал', 'Песочница Linux с заданиями'],
-      ['cards', '🧠', 'Карточки', 'Повторение по системе Лейтнера'],
-      ['exam', '🏁', 'Финальный тест', '30 вопросов, 30 минут'],
-      ['cheat', '📋', 'Шпаргалка', 'Всё главное на одной странице']
+      ['glossary', 'СЛ', 'Словарь', 'Все термины простыми словами'],
+      ['ports', 'ПТ', 'Порты и службы', 'Тренажёр на скорость: 27 служб'],
+      ['subnet', 'ПС', 'Подсети', 'Калькулятор и задачи на маски'],
+      ['terminal', '>_', 'Терминал', 'Песочница Linux с заданиями'],
+      ['cards', 'КР', 'Карточки', 'Повторение по системе Лейтнера'],
+      ['exam', 'Т?', 'Финальный тест', '30 вопросов, 30 минут'],
+      ['cheat', 'ШП', 'Шпаргалка', 'Всё главное на одной странице']
     ].map(t =>
       '<a class="card hover tool-card" href="#/' + t[0] + '" style="text-decoration:none;color:inherit">' +
         '<div class="tc-ico">' + t[1] + '</div>' +
@@ -504,18 +504,17 @@
 
     const ach = ACHIEVEMENTS.map(a => {
       const unlocked = (state.achievements || []).includes(a.id);
-      return '<div class="card" style="padding:14px;' + (unlocked ? 'border-color:rgba(52,211,153,.25)' : 'opacity:.5;filter:grayscale(1)') + '">' +
-        '<div style="display:flex;gap:10px;align-items:center">' +
-          '<div style="font-size:22px">' + a.icon + '</div>' +
-          '<div><div style="font-size:12.5px;font-weight:650">' + a.title + '</div>' +
-          '<div style="font-size:10.5px;color:var(--muted)">' + a.desc + '</div></div>' +
-        '</div></div>';
+      return '<div class="card ach-card ' + (unlocked ? 'on' : 'off') + '">' +
+        '<div class="ach-mark">' + (unlocked ? '✓' : '○') + '</div>' +
+        '<div><div class="ach-title">' + a.title + '</div>' +
+        '<div class="ach-desc">' + a.desc + '</div></div>' +
+      '</div>';
     }).join('');
 
     return '<div class="fade-in">' +
       '<div class="hero">' +
         '<div>' +
-          '<span class="hero-badge">● Понятный курс для себя — без зубрёжки</span>' +
+          '<span class="hero-badge">КОНСПЕКТ · ДЛЯ СЕБЯ</span>' +
           '<h1>Сети и Linux <span class="grad">без паники</span></h1>' +
           '<p>Короткие уроки, простые аналогии, практика на своём компьютере и виртуальный терминал. Всё, что нужно понять — от «что такое пакет» до <code>chmod</code> — по-человечески, без умных слов ради умных слов.</p>' +
           '<div class="hero-actions">' +
@@ -523,25 +522,25 @@
             '<a class="btn" href="#/plan">План на 14 дней</a>' +
             '<a class="btn btn-ghost" href="#/cheat">Шпаргалка</a>' +
           '</div>' +
-          (DESKTOP ? '<div class="hero-local">💾 Локальное приложение · прогресс хранится в файле на компьютере</div>' : '') +
+          (DESKTOP ? '<div class="hero-local">Локальное приложение · прогресс хранится в файле на компьютере</div>' : '') +
         '</div>' +
         '<div class="ring-wrap">' +
-          '<div class="ring" style="--p:' + pct + '"><div class="ring-in"><b>' + pct + '%</b><span>пройдено</span></div></div>' +
+          '<div class="ring stamp" style="--p:' + pct + '"><div class="ring-in"><b>' + pct + '%</b><span>пройдено</span></div></div>' +
           '<div class="ring-label">Уровень <b>' + (lvl.idx + 1) + '</b> · ' + lvl.name + '</div>' +
         '</div>' +
       '</div>' +
 
       '<div class="grid grid-4">' +
-        '<div class="card stat"><div class="s-ico">📚</div><div><b>' + done + ' / ' + total + '</b><span>уроков пройдено</span></div></div>' +
-        '<div class="card stat"><div class="s-ico">⭐</div><div><b>' + state.xp + '</b><span>опыта набрано</span></div></div>' +
-        '<div class="card stat"><div class="s-ico">🔥</div><div><b>' + (state.streak || 0) + '</b><span>дней подряд</span></div></div>' +
-        '<div class="card stat"><div class="s-ico">🧠</div><div><b>' + cardsKnown + ' / ' + CARDS.length + '</b><span>карточек знаю</span></div></div>' +
+        '<div class="card stat"><div class="s-ico">01</div><div><b>' + done + ' / ' + total + '</b><span>уроков пройдено</span></div></div>' +
+        '<div class="card stat"><div class="s-ico">XP</div><div><b>' + state.xp + '</b><span>опыта набрано</span></div></div>' +
+        '<div class="card stat"><div class="s-ico">#</div><div><b>' + (state.streak || 0) + '</b><span>дней подряд</span></div></div>' +
+        '<div class="card stat"><div class="s-ico">✓</div><div><b>' + cardsKnown + ' / ' + CARDS.length + '</b><span>карточек знаю</span></div></div>' +
       '</div>' +
 
       '<div class="daily-card">' +
         '<div class="daily-main">' +
           '<div class="eyebrow">Цель дня</div>' +
-          '<h3>' + (today >= goal ? 'Цель выполнена — красавчик 🎉' : 'Осталось ' + (goal - today) + ' до цели') + '</h3>' +
+          '<h3>' + (today >= goal ? 'Цель выполнена' : 'Осталось ' + (goal - today) + ' до цели') + '</h3>' +
           '<p>' + (today >= goal ? 'Можно отдохнуть или добить ещё одну тему. Прогресс уже записан.' : 'Одно действие — это тест, карточка, задание терминала или раунд тренажёра.') + '</p>' +
           '<div class="daily-bar"><i style="width:' + Math.min(100, Math.round(today / goal * 100)) + '%"></i></div>' +
           '<div class="daily-meta"><span><b>' + today + '</b> / ' + goal + ' действий сегодня</span><a href="#/progress">Подробная статистика →</a></div>' +
@@ -552,9 +551,9 @@
       '<div class="section-title"><h2>Модули курса <span class="st-count">' + LESSONS.length + ' уроков</span></h2></div>' +
       '<div class="grid grid-3">' + modules + '</div>' +
 
-      '<div class="card" style="margin-top:22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,rgba(56,189,248,.08),rgba(167,139,250,.07))">' +
+      '<div class="card next-card">' +
         '<div style="display:flex;gap:14px;align-items:center">' +
-          '<div class="mc-ico">' + next.icon + '</div>' +
+          '<div class="mc-ico">' + String(next.num).padStart(2, '0') + '</div>' +
           '<div><div class="eyebrow" style="margin-bottom:3px">Следующий шаг</div>' +
           '<h3 style="font-size:16px">' + esc(next.title) + '</h3>' +
           '<div class="small muted">' + next.minutes + ' минут · ' + MODULES[next.module].title + '</div></div>' +
@@ -568,7 +567,7 @@
       '<div class="section-title"><h2>Достижения <span class="st-count">' + (state.achievements || []).length + ' / ' + ACHIEVEMENTS.length + '</span></h2></div>' +
       '<div class="grid grid-4">' + ach + '</div>' +
 
-      '<div class="footer-note"><span>' + (DESKTOP ? '💾 Прогресс хранится локально в папке данных приложения.' : 'Данные хранятся только в этом браузере (localStorage).') + '</span><span>Курс работает без интернета.</span></div>' +
+      '<div class="footer-note"><span>' + (DESKTOP ? 'Прогресс хранится локально в папке данных приложения.' : 'Данные хранятся только в этом браузере (localStorage).') + '</span><span>Курс работает без интернета.</span></div>' +
     '</div>';
   }
 
@@ -592,12 +591,12 @@
 
     return '<div class="fade-in">' +
       '<div class="lesson-head">' +
-        '<div class="eyebrow ' + (l.module === 'linux' ? 'violet' : l.module === 'work' ? 'green' : '') + '">' + m.icon + ' ' + m.title + ' · урок ' + l.num + '</div>' +
+        '<div class="eyebrow ' + (l.module === 'linux' ? 'violet' : l.module === 'work' ? 'green' : '') + '">' + m.title + ' · урок ' + l.num + '</div>' +
         '<h1>' + esc(l.title) + '</h1>' +
         '<div class="lesson-meta">' +
-          '<span class="meta-chip">⏱ ' + l.minutes + ' минут</span>' +
-          '<span class="meta-chip">🎯 ' + l.quiz.length + ' вопросов</span>' +
-          '<span class="meta-chip">📚 ' + l.blocks.length + ' блоков теории</span>' +
+          '<span class="meta-chip">' + l.minutes + ' минут</span>' +
+          '<span class="meta-chip">' + l.quiz.length + ' вопросов</span>' +
+          '<span class="meta-chip">' + l.blocks.length + ' блоков</span>' +
           '<span class="meta-chip ' + (done ? 'done' : '') + '" id="lessonStatusChip">' + (done ? '✓ пройден · лучший ' + best + '%' : '○ не пройден') + '</span>' +
         '</div>' +
       '</div>' +
@@ -625,7 +624,7 @@
     new window.Quiz(host, l.quiz, {
       title: 'Проверка знаний',
       subtitle: l.quiz.length + ' вопросов · порог 80% · можно пересдавать',
-      icon: '🎯',
+      icon: '?',
       pass: 80,
       onFinish: (score, total) => {
         const pct = Math.round((score / total) * 100);
@@ -665,7 +664,7 @@
       '<div class="tool-hero">' +
         '<div><div class="eyebrow">Итоговая проверка</div><h1 class="page-title">Финальный тест</h1>' +
         '<p class="page-sub">30 случайных вопросов из всех уроков. Без подсказок и разбора по ходу — проверка для себя. Порог 70%.</p></div>' +
-        '<div class="tool-ico">🏁</div>' +
+        '<div class="tool-ico">?</div>' +
       '</div>' +
       '<div id="examHost">' +
         '<div class="card" style="max-width:720px;margin:0 auto">' +
@@ -710,7 +709,7 @@
       const quiz = new window.Quiz(document.getElementById('examQuiz'), questions, {
         title: 'Финальный тест',
         subtitle: '30 вопросов · 30 минут · порог 70%',
-        icon: '🏁',
+        icon: '?',
         instant: false,
         pass: 70,
         retry: true,
@@ -760,10 +759,10 @@
       '<div class="tool-hero no-print">' +
         '<div><div class="eyebrow">Всё главное</div><h1 class="page-title">Шпаргалка</h1>' +
         '<p class="page-sub">Порты, маски, права, команды и алгоритм диагностики. Можно распечатать и держать под рукой.</p></div>' +
-        '<button class="btn btn-sm" type="button" id="printCheat">🖨 Распечатать</button>' +
+        '<button class="btn btn-sm" type="button" id="printCheat">Печать</button>' +
       '</div>' +
 
-      '<h2>🚪 Порты и службы</h2>' +
+      '<h2>Порты и службы</h2>' +
       '<div class="table-wrap"><table class="mini-table"><thead><tr><th>Порт</th><th>Служба</th><th>Заметка</th></tr></thead><tbody>' +
         [['22', 'SSH', 'удалённое управление Linux'], ['23', 'Telnet', 'небезопасен, открытый текст'], ['25', 'SMTP', 'отправка почты'],
          ['53', 'DNS', 'UDP/TCP'], ['67/68', 'DHCP', 'сервер / клиент'], ['80', 'HTTP', 'без шифрования'], ['110', 'POP3', 'почта'],
@@ -775,7 +774,7 @@
       '</tbody></table></div>' +
 
       '<div class="grid grid-2">' +
-        '<div><h2>🧮 Маски и подсети</h2>' +
+        '<div><h2>Маски и подсети</h2>' +
           '<div class="table-wrap"><table class="mini-table"><thead><tr><th>CIDR</th><th>Маска</th><th>Хостов</th></tr></thead><tbody>' +
             [['/24', '255.255.255.0', '254'], ['/25', '255.255.255.128', '126'], ['/26', '255.255.255.192', '62'],
              ['/27', '255.255.255.224', '30'], ['/28', '255.255.255.240', '14'], ['/29', '255.255.255.248', '6'], ['/30', '255.255.255.252', '2']]
@@ -784,7 +783,7 @@
           '<div class="formula">адресов = 2^(32−prefix) · хостов = адресов − 2</div>' +
           '<p class="small muted">Частные: 10/8, 172.16/12, 192.168/16. Loopback 127/8. APIPA 169.254/16.</p>' +
         '</div>' +
-        '<div><h2>🔐 Права</h2>' +
+        '<div><h2>Права</h2>' +
           '<div class="table-wrap"><table class="mini-table"><thead><tr><th>Режим</th><th>Буквы</th><th>Где</th></tr></thead><tbody>' +
             [['644', 'rw-r--r--', 'файлы'], ['600', 'rw-------', 'ключи, секреты'], ['755', 'rwxr-xr-x', 'каталоги, скрипты'],
              ['700', 'rwx------', '~/.ssh'], ['640', 'rw-r-----', 'конфиг для группы'], ['777', 'rwxrwxrwx', 'плохо']]
@@ -795,7 +794,7 @@
         '</div>' +
       '</div>' +
 
-      '<h2>🐧 Linux: команды</h2>' +
+      '<h2>Linux: команды</h2>' +
       '<div class="grid grid-2">' +
         '<div><h3>Файлы и навигация</h3><ul>' +
           '<li><code>pwd</code>, <code>ls -lah</code>, <code>cd -</code></li>' +
@@ -813,7 +812,7 @@
         '</ul></div>' +
       '</div>' +
 
-      '<h2>🔗 SSH и передача файлов</h2>' +
+      '<h2>SSH и передача файлов</h2>' +
       '<ul>' +
         '<li><code>ssh user@host</code>, <code>ssh -p 2222 user@host</code>, <code>ssh 1c</code> (из config)</li>' +
         '<li><code>ssh-keygen -t ed25519</code>, <code>ssh-copy-id user@host</code></li>' +
@@ -821,7 +820,7 @@
         '<li><code>ssh -L 8080:localhost:80 user@host</code> — туннель</li>' +
       '</ul>' +
 
-      '<h2>🛠 Диагностика: порядок</h2>' +
+      '<h2>Диагностика: порядок</h2>' +
       '<ol style="font-size:13.5px;color:#c9d5e6">' +
         '<li>Масштаб: у одного или у всех?</li>' +
         '<li>Физика: кабель, Wi-Fi, индикаторы.</li>' +
@@ -867,7 +866,7 @@
         '<div class="pd-num">день<b>' + day.d + '</b></div>' +
         '<div><h3>' + esc(day.t) + '</h3><p>' + fmt(day.p) + '</p>' +
           '<div class="plan-tags">' + tags + '</div>' +
-          '<div class="small muted" style="margin-top:6px">💡 ' + fmt(day.note) + '</div>' +
+          '<div class="small muted" style="margin-top:6px">' + fmt(day.note) + '</div>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -876,7 +875,7 @@
       '<div class="tool-hero">' +
         '<div><div class="eyebrow">Маршрут</div><h1 class="page-title">План на 14 дней</h1>' +
         '<p class="page-sub">По одному шагу в день, 40–60 минут. Если день пропущен — просто продолжай с того места, где остановился. Важна регулярность, а не скорость. Это маршрут для себя, а не гонка.</p></div>' +
-        '<div class="tool-ico">🗓️</div>' +
+        '<div class="tool-ico">14</div>' +
       '</div>' +
       '<div class="card">' + html + '</div>' +
       '<div class="footer-note"><span>Совет: первые 7 дней — сети, вторые 7 — Linux и практика.</span><span>Прогресс уроков виден в меню слева.</span></div>' +
@@ -914,7 +913,7 @@
       '</div>';
     }).join('');
 
-    const modules = Object.keys(MODULES).map(key => {
+    const modules = Object.keys(MODULES).map((key, idx) => {
       const m = MODULES[key];
       const ls = LESSONS.filter(l => l.module === key);
       const d = ls.filter(l => isDone(l.id)).length;
@@ -922,7 +921,7 @@
       const avgList = ls.map(l => state.scores[l.id]).filter(v => typeof v === 'number');
       const avg = avgList.length ? Math.round(avgList.reduce((a, b) => a + b, 0) / avgList.length) : 0;
       return '<div class="module-progress">' +
-        '<div class="mp-name"><span class="mp-ico">' + m.icon + '</span><div><b>' + m.title + '</b><span>' + d + ' из ' + ls.length + ' уроков</span></div></div>' +
+        '<div class="mp-name"><span class="mp-ico">' + String(idx + 1).padStart(2, '0') + '</span><div><b>' + m.title + '</b><span>' + d + ' из ' + ls.length + ' уроков</span></div></div>' +
         '<div class="mp-bar"><i style="width:' + p + '%"></i></div>' +
         '<div class="mp-pct"><b>' + p + '%</b><span>тесты: ' + (avg ? avg + '%' : '—') + '</span></div>' +
       '</div>';
@@ -943,21 +942,21 @@
     }).join('');
 
     const practice = [
-      { icon: '⌨️', label: 'Виртуальный терминал', value: terminalDone + ' / ' + terminalTotal, pct: terminalTotal ? terminalDone / terminalTotal * 100 : 0 },
-      { icon: '🧠', label: 'Карточки', value: cardsKnown + ' / ' + CARDS.length, pct: CARDS.length ? cardsKnown / CARDS.length * 100 : 0 },
-      { icon: '🚪', label: 'Тренажёр портов', value: portsBest ? portsBest + ' из 10' : 'не пройден', pct: portsBest * 10 },
-      { icon: '🧮', label: 'Задачи по подсетям', value: subnetSolved + ' решено · ' + subnetAttempts + ' попыток', pct: subnetAttempts ? subnetSolved / subnetAttempts * 100 : 0 },
-      { icon: '🏁', label: 'Финальный тест', value: examBest ? examBest + '%' : 'не пройден', pct: examBest }
+      { icon: '>_', label: 'Виртуальный терминал', value: terminalDone + ' / ' + terminalTotal, pct: terminalTotal ? terminalDone / terminalTotal * 100 : 0 },
+      { icon: 'КР', label: 'Карточки', value: cardsKnown + ' / ' + CARDS.length, pct: CARDS.length ? cardsKnown / CARDS.length * 100 : 0 },
+      { icon: 'ПТ', label: 'Тренажёр портов', value: portsBest ? portsBest + ' из 10' : 'не пройден', pct: portsBest * 10 },
+      { icon: 'ПС', label: 'Задачи по подсетям', value: subnetSolved + ' решено · ' + subnetAttempts + ' попыток', pct: subnetAttempts ? subnetSolved / subnetAttempts * 100 : 0 },
+      { icon: 'Т?', label: 'Финальный тест', value: examBest ? examBest + '%' : 'не пройден', pct: examBest }
     ].map(r => '<div class="practice-row">' +
       '<div class="pr-ico">' + r.icon + '</div>' +
       '<div class="pr-body"><div class="pr-top"><b>' + r.label + '</b><span>' + r.value + '</span></div>' +
         '<div class="pr-bar"><i style="width:' + Math.min(100, Math.round(r.pct)) + '%"></i></div></div>' +
     '</div>').join('');
 
-    const feedIcons = { lesson: '📘', terminal: '⌨️', cards: '🧠', exam: '🏁', ports: '🚪', subnet: '🧮' };
+    const feedIcons = { lesson: 'УР', terminal: '>_', cards: 'КР', exam: 'Т?', ports: 'ПТ', subnet: 'ПС' };
     const feed = (state.history || []).length
       ? state.history.slice(0, 12).map(h => '<div class="activity-item">' +
-          '<div class="ai-ico">' + (feedIcons[h.type] || '•') + '</div>' +
+          '<div class="ai-ico">' + (feedIcons[h.type] || '·') + '</div>' +
           '<div class="ai-body"><b>' + esc(h.text) + '</b><span>' + whenText(h.ts) + '</span></div>' +
         '</div>').join('')
       : '<div class="empty-small">Пока нет действий. Начни с любого урока или тренажёра — здесь появится история.</div>';
@@ -965,7 +964,7 @@
     const achMini = ACHIEVEMENTS.map(a => {
       const on = (state.achievements || []).includes(a.id);
       return '<div class="ach-mini' + (on ? ' on' : '') + '">' +
-        '<span class="am-ico">' + a.icon + '</span>' +
+        '<span class="am-ico">' + (on ? '✓' : '○') + '</span>' +
         '<div><b>' + a.title + '</b><small>' + a.desc + '</small></div>' +
       '</div>';
     }).join('');
@@ -980,22 +979,22 @@
           '<h1 class="page-title">Мой прогресс</h1>' +
           '<p class="page-sub">Что уже освоено, где проседает и сколько осталось. Данные обновляются после каждого урока, теста и задания.</p>' +
           '<div class="progress-toolbar">' +
-            '<button class="btn btn-sm" type="button" id="exportProgress">⬇ Экспорт</button>' +
-            '<button class="btn btn-sm" type="button" id="importProgress">⬆ Импорт</button>' +
-            (DESKTOP ? '<button class="btn btn-sm" type="button" id="openDataFolder">📂 Папка данных</button>' : '') +
+            '<button class="btn btn-sm" type="button" id="exportProgress">Экспорт</button>' +
+            '<button class="btn btn-sm" type="button" id="importProgress">Импорт</button>' +
+            (DESKTOP ? '<button class="btn btn-sm" type="button" id="openDataFolder">Папка данных</button>' : '') +
           '</div>' +
         '</div>' +
         '<div class="ring-wrap">' +
-          '<div class="ring big" style="--p:' + pct + '"><div class="ring-in"><b>' + pct + '%</b><span>курс</span></div></div>' +
+          '<div class="ring big stamp" style="--p:' + pct + '"><div class="ring-in"><b>' + pct + '%</b><span>курс</span></div></div>' +
           '<div class="ring-label">Уровень <b>' + (lvl.idx + 1) + '</b> · ' + lvl.name + '</div>' +
         '</div>' +
       '</div>' +
 
       '<div class="grid grid-4">' +
-        '<div class="card stat"><div class="s-ico">📚</div><div><b>' + done + ' / ' + total + '</b><span>уроков пройдено</span></div></div>' +
-        '<div class="card stat"><div class="s-ico">⭐</div><div><b>' + state.xp + '</b><span>XP · уровень ' + (lvl.idx + 1) + '</span></div></div>' +
-        '<div class="card stat"><div class="s-ico">📅</div><div><b>' + days + '</b><span>учебных дней</span></div></div>' +
-        '<div class="card stat"><div class="s-ico">⚡</div><div><b>' + actions + '</b><span>всего действий</span></div></div>' +
+        '<div class="card stat"><div class="s-ico">01</div><div><b>' + done + ' / ' + total + '</b><span>уроков пройдено</span></div></div>' +
+        '<div class="card stat"><div class="s-ico">XP</div><div><b>' + state.xp + '</b><span>XP · уровень ' + (lvl.idx + 1) + '</span></div></div>' +
+        '<div class="card stat"><div class="s-ico">#</div><div><b>' + days + '</b><span>учебных дней</span></div></div>' +
+        '<div class="card stat"><div class="s-ico">·</div><div><b>' + actions + '</b><span>всего действий</span></div></div>' +
       '</div>' +
 
       '<div class="progress-split">' +
@@ -1005,7 +1004,7 @@
           '<div class="chart-legend"><span><i class="lg-cyan"></i> есть действия</span><span><i class="lg-green"></i> цель дня выполнена</span><span><i class="lg-empty"></i> пусто</span></div>' +
         '</div>' +
         '<div class="card goal-card">' +
-          '<div class="goal-head"><div><div class="eyebrow">Цель дня</div><h3>' + today + ' / ' + goal + '</h3></div><span class="goal-streak">🔥 ' + streak + ' дн.</span></div>' +
+          '<div class="goal-head"><div><div class="eyebrow">Цель дня</div><h3>' + today + ' / ' + goal + '</h3></div><span class="goal-streak">' + streak + ' дн.</span></div>' +
           '<div class="bar"><i style="width:' + Math.min(100, Math.round(today / goal * 100)) + '%"></i></div>' +
           '<p>' + (today >= goal ? 'Цель выполнена. Можно остановиться или продолжить — прогресс уже записан.' : 'До цели осталось ' + (goal - today) + '. Один тест, карточка или задание — уже шаг вперёд.') + '</p>' +
           '<div class="goal-edit"><span>Цель:</span><button type="button" data-goal="-1" aria-label="Уменьшить цель">−</button><b>' + goal + '</b><button type="button" data-goal="1" aria-label="Увеличить цель">+</button><span>действий в день</span></div>' +
@@ -1042,7 +1041,7 @@
 
       '<div class="card data-card">' +
         '<div class="data-head">' +
-          '<div class="mc-ico">💾</div>' +
+          '<div class="mc-ico">Ф</div>' +
           '<div><h3>Где хранятся данные</h3><p>' + (DESKTOP ? 'Файл прогресса лежит на этом компьютере и никуда не отправляется. Приложение сохраняет его после каждого действия.' : 'Прогресс хранится в localStorage этого браузера.') + '</p></div>' +
         '</div>' +
         '<div class="path-box"><code>' + esc(dataPath) + '</code><button type="button" class="btn btn-sm" data-copy-path>Копировать путь</button></div>' +
@@ -1154,7 +1153,7 @@
       '<div class="tool-hero">' +
         '<div><div class="eyebrow">Без умных слов</div><h1 class="page-title">Словарь</h1>' +
         '<p class="page-sub">Все термины курса простыми словами. Если встретил незнакомое слово — ищи здесь, а не в интернете.</p></div>' +
-        '<div class="tool-ico">📖</div>' +
+        '<div class="tool-ico">СЛ</div>' +
       '</div>' +
       '<div class="glossary-toolbar">' +
         '<input class="input glossary-search" id="glossarySearch" type="search" placeholder="Найти термин: DNS, маска, порт, chmod…" autocomplete="off">' +
