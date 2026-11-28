@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)](LICENSE)
 [![Offline](https://img.shields.io/badge/offline-100%25-2EA043?style=flat-square)](#приватность)
 [![Release](https://img.shields.io/github/v/release/chmoshnik187/itc-course?style=flat-square)](https://github.com/chmoshnik187/itc-course/releases/latest)
+[![Build](https://github.com/chmoshnik187/itc-course/actions/workflows/build.yml/badge.svg)](https://github.com/chmoshnik187/itc-course/actions/workflows/build.yml)
 
 </div>
 
