@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-label="Дерево файловой системы Linux">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="41" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:12px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:13px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:14px;fill:#23262b}
+      .small{font-size:9.5px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="430" fill="#f7efd9"/>
+  <text x="42" y="30" class="hand">всё начинается с корня /</text>
+
+  <g filter="url(#rough)">
+    <circle cx="450" cy="62" r="28" fill="#f6e8b9" class="ink"/>
+    <text x="450" y="69" text-anchor="middle" class="mono" style="font-size:20px">/</text>
+
+    <!-- branches -->
+    <path d="M430 82 C380 105 250 100 190 128" class="ink"/>
+    <path d="M440 88 C420 120 360 125 320 145" class="ink"/>
+    <path d="M450 90 V135" class="ink"/>
+    <path d="M460 88 C500 120 560 125 600 145" class="ink"/>
+    <path d="M470 82 C540 100 680 100 740 128" class="ink"/>
+    <path d="M430 88 C250 118 40 190 40 295 L50 295" class="ink"/>
+    <path d="M450 92 C520 120 540 220 500 270" class="ink"/>
+    <path d="M470 88 C660 100 720 200 740 270" class="ink"/>
+
+    <!-- tags -->
+    <g transform="rotate(-1.2 130 150)">
+      <rect x="55" y="128" width="155" height="58" fill="#fbf6e9" class="ink"/>
+      <text x="70" y="150" class="mono">/etc</text>
+      <text x="70" y="167" class="small">конфиги, passwd, fstab</text>
+    </g>
+    <g transform="rotate(1 270 175)">
+      <rect x="210" y="150" width="150" height="58" fill="#e9f0d8" class="ink"/>
+      <text x="225" y="172" class="mono">/home</text>
+      <text x="225" y="189" class="small">твои файлы и настройки</text>
+    </g>
+    <g transform="rotate(-.8 430 165)">
+      <rect x="365" y="140" width="160" height="58" fill="#f6e8b9" class="ink"/>
+      <text x="380" y="162" class="mono">/var</text>
+      <text x="380" y="179" class="small">логи, кэш, очереди</text>
+    </g>
+    <g transform="rotate(1.2 625 165)">
+      <rect x="550" y="140" width="150" height="58" fill="#e2ecea" class="ink"/>
+      <text x="565" y="162" class="mono">/dev</text>
+      <text x="565" y="179" class="small">устройства: sda, null</text>
+    </g>
+    <g transform="rotate(-.6 805 150)">
+      <rect x="735" y="125" width="145" height="58" fill="#fbf6e9" class="ink"/>
+      <text x="750" y="147" class="mono">/proc</text>
+      <text x="750" y="164" class="small">виртуально: CPU, память</text>
+    </g>
+    <g transform="rotate(-1 140 320)">
+      <rect x="50" y="295" width="185" height="58" fill="#fbf6e9" class="ink"/>
+      <text x="65" y="317" class="mono">/usr</text>
+      <text x="65" y="334" class="small">программы и библиотеки</text>
+    </g>
+    <g transform="rotate(1 500 295)">
+      <rect x="430" y="270" width="160" height="58" fill="#f6e8b9" class="ink"/>
+      <text x="445" y="292" class="mono">/tmp</text>
+      <text x="445" y="309" class="small">временное, чистится</text>
+    </g>
+    <g transform="rotate(-1 735 295)">
+      <rect x="665" y="270" width="155" height="58" fill="#e9f0d8" class="ink"/>
+      <text x="680" y="292" class="mono">/root</text>
+      <text x="680" y="309" class="small">дом суперпользователя</text>
+    </g>
+  </g>
+
+  <text x="450" y="380" text-anchor="middle" class="hand" style="font-size:12px">нет диска C: — есть один корень и ветки</text>
+  <text x="450" y="408" text-anchor="middle" class="small">путь /home/student/docs/plan.txt читается как «от корня → home → student → docs → файл»</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="DNS как телефонная книга и DHCP как четыре шага DORA">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="13" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#b23a2b" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:14px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:14px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:12px;fill:#3f4246}
+      .small{font-size:10.5px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="420" fill="#f7efd9"/>
+  <text x="45" y="34" class="hand">DNS: имя → адрес</text>
+  <text x="45" y="245" class="hand">DHCP: кто выдаёт адрес</text>
+  <path d="M45 270 H855" stroke="#23262b" stroke-width="1" stroke-dasharray="5 8" opacity=".35"/>
+
+  <!-- DNS -->
+  <g filter="url(#rough)">
+    <path d="M70 68 q42 -12 84 0 v68 q-42 -12 -84 0 z" fill="#e9f0d8" class="ink"/>
+    <path d="M154 68 q36 -12 62 0 v68 q-26 -12 -62 0" fill="#fbf6e9" class="ink"/>
+    <text x="145" y="94" text-anchor="middle" class="mono" style="font-size:16px">DNS</text>
+    <text x="145" y="114" text-anchor="middle" class="small">телефонная книга</text>
+
+    <path d="M245 102 H320" class="ink" marker-end="url(#arrow)"/>
+    <text x="282" y="88" text-anchor="middle" class="small">имя</text>
+    <rect x="330" y="78" width="130" height="48" fill="#fbf6e9" class="ink"/>
+    <text x="395" y="108" text-anchor="middle" class="mono" style="font-size:15px">ya.ru</text>
+
+    <path d="M470 102 H545" stroke="#b23a2b" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+    <rect x="555" y="78" width="190" height="48" fill="#f6e8b9" class="ink"/>
+    <text x="650" y="108" text-anchor="middle" class="mono" style="font-size:15px">77.88.55.88</text>
+    <text x="650" y="148" text-anchor="middle" class="small">теперь знаем, куда идти</text>
+    <text x="360" y="200" class="hand" style="font-size:12px">имя понятно человеку, IP — компьютеру</text>
+  </g>
+
+  <!-- DHCP -->
+  <g filter="url(#rough)">
+    <g transform="rotate(-2 100 325)">
+      <rect x="45" y="285" width="180" height="92" fill="#f6e8b9" class="ink"/>
+      <text x="60" y="311" class="mono" style="font-size:18px;fill:#b23a2b">1</text>
+      <text x="86" y="311" style="font-size:14px;font-weight:600">Discover</text>
+      <text x="60" y="334" class="small">«есть тут DHCP?»</text>
+      <text x="60" y="352" class="small">клиент кричит в сеть</text>
+      <text x="60" y="370" class="small">порт 68 → 67</text>
+    </g>
+    <g transform="rotate(1.5 310 325)">
+      <rect x="250" y="285" width="180" height="92" fill="#fbf6e9" class="ink"/>
+      <text x="265" y="311" class="mono" style="font-size:18px;fill:#b23a2b">2</text>
+      <text x="291" y="311" style="font-size:14px;font-weight:600">Offer</text>
+      <text x="265" y="334" class="small">«возьми 192.168.1.50»</text>
+      <text x="265" y="352" class="small">адрес, маска, шлюз, DNS</text>
+      <text x="265" y="370" class="small">и срок аренды</text>
+    </g>
+    <g transform="rotate(-1 520 325)">
+      <rect x="455" y="285" width="180" height="92" fill="#e2ecea" class="ink"/>
+      <text x="470" y="311" class="mono" style="font-size:18px;fill:#b23a2b">3</text>
+      <text x="496" y="311" style="font-size:14px;font-weight:600">Request</text>
+      <text x="470" y="334" class="small">«да, беру этот адрес»</text>
+      <text x="470" y="352" class="small">клиент подтверждает</text>
+      <text x="470" y="370" class="small">выбор сервера</text>
+    </g>
+    <g transform="rotate(1 730 325)">
+      <rect x="660" y="285" width="180" height="92" fill="#e9f0d8" class="ink"/>
+      <text x="675" y="311" class="mono" style="font-size:18px;fill:#b23a2b">4</text>
+      <text x="701" y="311" style="font-size:14px;font-weight:600">Ack</text>
+      <text x="675" y="334" class="small">«подтверждаю»</text>
+      <text x="675" y="352" class="small">адрес закреплён</text>
+      <text x="675" y="370" class="small">можно работать</text>
+    </g>
+    <path d="M225 330 H245" class="ink" marker-end="url(#arrow)"/>
+    <path d="M430 330 H450" class="ink" marker-end="url(#arrow)"/>
+    <path d="M635 330 H655" class="ink" marker-end="url(#arrow)"/>
+  </g>
+  <text x="450" y="408" text-anchor="middle" class="small">DORA: Discover → Offer → Request → Ack</text>
+</svg>

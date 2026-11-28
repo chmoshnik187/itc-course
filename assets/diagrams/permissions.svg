@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="Права rwx для владельца, группы и остальных, режим 640">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:13px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:13px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#23262b}
+      .small{font-size:10px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="360" fill="#f7efd9"/>
+  <text x="45" y="32" class="hand">r = читать · w = писать · x = выполнять</text>
+
+  <g filter="url(#rough)">
+    <!-- file page -->
+    <path d="M55 70 h130 l25 25 v205 h-155 z" fill="#fbf6e9" class="ink"/>
+    <path d="M185 70 v25 h25" class="ink"/>
+    <text x="72" y="120" class="mono" style="font-size:15px">-rw-r-----</text>
+    <text x="72" y="148" class="small">файл notes.txt</text>
+    <text x="72" y="210" class="mono" style="font-size:34px;fill:#b23a2b">640</text>
+    <text x="72" y="235" class="small">владелец · группа · остальные</text>
+    <text x="72" y="252" class="small">6 = rw · 4 = r · 0 = —</text>
+
+    <!-- columns -->
+    <g>
+      <rect x="290" y="78" width="155" height="210" fill="#fbf6e9" class="ink"/>
+      <text x="367" y="104" text-anchor="middle" style="font-weight:600">владелец</text>
+      <text x="367" y="122" text-anchor="middle" class="small">u</text>
+      <g>
+        <rect x="315" y="140" width="105" height="34" fill="#e9f0d8" class="ink"/>
+        <text x="330" y="162" class="mono">r</text><text x="355" y="162" class="small">читать</text><text x="398" y="163" class="mono" style="fill:#3f6b4f">✓</text>
+        <rect x="315" y="184" width="105" height="34" fill="#e9f0d8" class="ink"/>
+        <text x="330" y="206" class="mono">w</text><text x="355" y="206" class="small">писать</text><text x="398" y="207" class="mono" style="fill:#3f6b4f">✓</text>
+        <rect x="315" y="228" width="105" height="34" fill="#f4ddd7" class="ink"/>
+        <text x="330" y="250" class="mono">x</text><text x="355" y="250" class="small">выполнять</text><text x="398" y="251" class="mono" style="fill:#b23a2b">—</text>
+      </g>
+      <text x="367" y="298" text-anchor="middle" class="mono" style="font-size:20px;fill:#b23a2b">6</text>
+    </g>
+
+    <g>
+      <rect x="470" y="78" width="155" height="210" fill="#fbf6e9" class="ink"/>
+      <text x="547" y="104" text-anchor="middle" style="font-weight:600">группа</text>
+      <text x="547" y="122" text-anchor="middle" class="small">g</text>
+      <g>
+        <rect x="495" y="140" width="105" height="34" fill="#e9f0d8" class="ink"/>
+        <text x="510" y="162" class="mono">r</text><text x="535" y="162" class="small">читать</text><text x="578" y="163" class="mono" style="fill:#3f6b4f">✓</text>
+        <rect x="495" y="184" width="105" height="34" fill="#f4ddd7" class="ink"/>
+        <text x="510" y="206" class="mono">w</text><text x="535" y="206" class="small">писать</text><text x="578" y="207" class="mono" style="fill:#b23a2b">—</text>
+        <rect x="495" y="228" width="105" height="34" fill="#f4ddd7" class="ink"/>
+        <text x="510" y="250" class="mono">x</text><text x="535" y="250" class="small">выполнять</text><text x="578" y="251" class="mono" style="fill:#b23a2b">—</text>
+      </g>
+      <text x="547" y="298" text-anchor="middle" class="mono" style="font-size:20px;fill:#b23a2b">4</text>
+    </g>
+
+    <g>
+      <rect x="650" y="78" width="155" height="210" fill="#fbf6e9" class="ink"/>
+      <text x="727" y="104" text-anchor="middle" style="font-weight:600">остальные</text>
+      <text x="727" y="122" text-anchor="middle" class="small">o</text>
+      <g>
+        <rect x="675" y="140" width="105" height="34" fill="#f4ddd7" class="ink"/>
+        <text x="690" y="162" class="mono">r</text><text x="715" y="162" class="small">читать</text><text x="758" y="163" class="mono" style="fill:#b23a2b">—</text>
+        <rect x="675" y="184" width="105" height="34" fill="#f4ddd7" class="ink"/>
+        <text x="690" y="206" class="mono">w</text><text x="715" y="206" class="small">писать</text><text x="758" y="207" class="mono" style="fill:#b23a2b">—</text>
+        <rect x="675" y="228" width="105" height="34" fill="#f4ddd7" class="ink"/>
+        <text x="690" y="250" class="mono">x</text><text x="715" y="250" class="small">выполнять</text><text x="758" y="251" class="mono" style="fill:#b23a2b">—</text>
+      </g>
+      <text x="727" y="298" text-anchor="middle" class="mono" style="font-size:20px;fill:#b23a2b">0</text>
+    </g>
+  </g>
+  <text x="450" y="335" text-anchor="middle" class="hand" style="font-size:12px">chmod 640 notes.txt</text>
+</svg>

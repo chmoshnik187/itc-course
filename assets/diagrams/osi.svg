@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Семь уровней OSI как стопка бумажных полос">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:14px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:14px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:12px;fill:#3f4246}
+      .small{font-size:11px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="420" fill="#f7efd9"/>
+  <text x="80" y="34" class="hand">запомни: 7 → 4 → 3 → 2 → 1</text>
+
+  <!-- strips -->
+  <g filter="url(#rough)">
+    <g transform="rotate(-0.6 330 70)">
+      <rect x="80" y="50" width="500" height="40" fill="#f6e8b9" class="ink"/>
+      <text x="100" y="76" class="mono">7</text><text x="130" y="76" style="font-size:15px">Прикладной</text>
+      <text x="610" y="76" class="mono">HTTP · DNS · SSH</text>
+    </g>
+    <g transform="rotate(0.4 330 118)">
+      <rect x="80" y="97" width="500" height="40" fill="#f7efd9" class="ink"/>
+      <text x="100" y="123" class="mono">6</text><text x="130" y="123" style="font-size:15px">Представления</text>
+      <text x="610" y="123" class="mono">TLS · UTF-8</text>
+    </g>
+    <g transform="rotate(-0.3 330 166)">
+      <rect x="80" y="144" width="500" height="40" fill="#fbf6e9" class="ink"/>
+      <text x="100" y="170" class="mono">5</text><text x="130" y="170" style="font-size:15px">Сеансовый</text>
+      <text x="610" y="170" class="mono">сессия входа</text>
+    </g>
+    <g transform="rotate(0.5 330 214)">
+      <rect x="80" y="191" width="500" height="40" fill="#e9f0d8" class="ink"/>
+      <text x="100" y="217" class="mono">4</text><text x="130" y="217" style="font-size:15px">Транспортный</text>
+      <text x="610" y="217" class="mono">TCP · UDP · порты</text>
+    </g>
+    <g transform="rotate(-0.4 330 262)">
+      <rect x="80" y="238" width="500" height="40" fill="#e2ecea" class="ink"/>
+      <text x="100" y="264" class="mono">3</text><text x="130" y="264" style="font-size:15px">Сетевой</text>
+      <text x="610" y="264" class="mono">IP · роутер</text>
+    </g>
+    <g transform="rotate(0.3 330 310)">
+      <rect x="80" y="285" width="500" height="40" fill="#f6e8b9" class="ink"/>
+      <text x="100" y="311" class="mono">2</text><text x="130" y="311" style="font-size:15px">Канальный</text>
+      <text x="610" y="311" class="mono">Wi-Fi · MAC · switch</text>
+    </g>
+    <g transform="rotate(-0.5 330 358)">
+      <rect x="80" y="332" width="500" height="40" fill="#f4ddd7" class="ink"/>
+      <text x="100" y="358" class="mono">1</text><text x="130" y="358" style="font-size:15px">Физический</text>
+      <text x="610" y="358" class="mono">кабель · радио</text>
+    </g>
+  </g>
+
+  <path d="M52 72 C20 160 24 300 54 354" fill="none" stroke="#b23a2b" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="52" y="402" class="hand" style="font-size:13px">каждый уровень добавляет свою наклейку</text>
+  <text x="628" y="402" class="hand" style="font-size:13px">не зубри — используй как чек-лист</text>
+</svg>

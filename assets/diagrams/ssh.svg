@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="SSH: защищённый туннель между компьютером и сервером">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="29" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#23262b" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:13px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:13px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:12px;fill:#3f4246}
+      .small{font-size:10.5px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="300" fill="#f7efd9"/>
+  <text x="45" y="32" class="hand">SSH: один защищённый туннель — и ты на сервере</text>
+
+  <g filter="url(#rough)">
+    <!-- laptop -->
+    <rect x="55" y="92" width="170" height="105" fill="#fbf6e9" class="ink"/>
+    <rect x="68" y="105" width="144" height="70" fill="#e2ecea" class="ink" stroke-width="1.2"/>
+    <path d="M38 197 h204 l12 16 h-228 z" fill="#e5d6bd" class="ink"/>
+    <text x="140" y="238" text-anchor="middle" class="small">твой компьютер</text>
+
+    <!-- tunnel -->
+    <path d="M245 120 C330 80 570 80 655 120" fill="none" stroke="#2f5d73" stroke-width="26" opacity=".18"/>
+    <path d="M245 120 C330 80 570 80 655 120" fill="none" stroke="#2f5d73" stroke-width="2" stroke-dasharray="8 6"/>
+    <path d="M245 170 C330 210 570 210 655 170" fill="none" stroke="#2f5d73" stroke-width="2" stroke-dasharray="8 6"/>
+    <g transform="translate(430 118)">
+      <rect x="0" y="0" width="54" height="44" rx="5" fill="#f6e8b9" class="ink"/>
+      <path d="M12 0 v-12 c0 -18 30 -18 30 0 v12" fill="none" class="ink"/>
+      <circle cx="27" cy="19" r="4" fill="#23262b"/>
+      <path d="M27 23 v9" class="ink"/>
+    </g>
+    <text x="450" y="188" text-anchor="middle" class="mono" style="fill:#2f5d73">SSH · порт 22</text>
+    <text x="450" y="210" text-anchor="middle" class="small">пароль и данные зашифрованы</text>
+
+    <!-- server -->
+    <rect x="700" y="88" width="140" height="118" rx="4" fill="#fbf6e9" class="ink"/>
+    <path d="M714 112 h112 M714 132 h112 M714 152 h112" class="ink" stroke-width="1.3"/>
+    <circle cx="820" cy="184" r="4" fill="#3f6b4f"/>
+    <text x="770" y="238" text-anchor="middle" class="small">сервер</text>
+    <text x="770" y="254" text-anchor="middle" class="mono">10.0.0.15</text>
+
+    <!-- key -->
+    <g transform="translate(665 55) rotate(18)">
+      <circle cx="0" cy="0" r="12" fill="none" class="ink"/>
+      <path d="M11 0 h48 M42 0 v10 M55 0 v14" class="ink"/>
+      <text x="16" y="-18" class="small">ключ 600</text>
+    </g>
+  </g>
+  <text x="450" y="282" text-anchor="middle" class="small">ssh user@server — и никакие пароли не летают открытым текстом</text>
+</svg>

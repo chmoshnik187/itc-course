@@ -351,6 +351,29 @@ body.theme-paper .practice-box-head span.pb-mark{
 body.theme-paper .practice-box h4{font-family:var(--mono);color:var(--green);font-size:10px;letter-spacing:.12em}
 body.theme-paper .practice-box li{color:#3f4246;font-size:13.4px}
 body.theme-paper .practice-box li::marker{color:var(--green)}
+body.theme-paper .lesson-figure{
+  position:relative;margin:26px 0;padding:12px 12px 8px;
+  background:#fbf6e9;border:1px solid rgba(35,38,43,.24);
+  border-radius:3px;box-shadow:5px 5px 0 rgba(35,38,43,.09);
+  transform:rotate(-.12deg);break-inside:avoid;
+}
+body.theme-paper .lesson-figure::before{
+  content:"";position:absolute;top:-8px;left:50%;width:62px;height:13px;
+  transform:translateX(-50%) rotate(-1.5deg);
+  background:rgba(235,225,200,.9);border:1px solid rgba(35,38,43,.08);
+}
+body.theme-paper .lesson-figure img{
+  display:block;width:100%;height:auto;border:1px solid rgba(35,38,43,.14);
+  background:#f7efd9;
+}
+body.theme-paper .lesson-figure figcaption{
+  padding:9px 4px 3px;text-align:center;color:var(--muted);
+  font-family:var(--hand);font-size:11.5px;line-height:1.45;
+}
+body.theme-paper .fig-mark{
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;
+  color:var(--red);text-transform:uppercase;
+}
 body.theme-paper .table-wrap{background:#fbf6e9;border:1px solid rgba(35,38,43,.25);border-radius:3px}
 body.theme-paper table{font-size:12.8px}
 body.theme-paper th{

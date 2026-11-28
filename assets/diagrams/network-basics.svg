@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-label="Компьютер, роутер, интернет и сервер: путь пакета">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#23262b" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#b23a2b" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:14px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:14px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:12.5px;fill:#3f4246}
+      .small{font-size:11px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .red{stroke:#b23a2b;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="340" fill="#f7efd9"/>
+
+  <g filter="url(#rough)">
+    <!-- laptop -->
+    <path d="M55 125 h160 v96 h-160 z" fill="#fbf6e9" class="ink"/>
+    <path d="M67 137 h136 v70 h-136 z" fill="#efe4cd" class="ink" stroke-width="1.5"/>
+    <path d="M38 221 h194 l14 18 h-222 z" fill="#e5d6bd" class="ink"/>
+    <!-- router -->
+    <rect x="302" y="135" width="136" height="82" rx="6" fill="#fbf6e9" class="ink"/>
+    <path d="M318 135 l-16 -42 M422 135 l16 -42" class="ink"/>
+    <circle cx="302" cy="93" r="4" fill="#b23a2b"/>
+    <circle cx="438" cy="93" r="4" fill="#b23a2b"/>
+    <path d="M332 168 h76 M332 184 h52" class="ink" stroke-width="2.5"/>
+    <circle cx="322" cy="204" r="3" fill="#3f6b4f"/>
+    <circle cx="340" cy="204" r="3" fill="#a26a1f"/>
+    <!-- cloud -->
+    <path d="M526 190 c-22 0 -34 -16 -28 -33 c-16 -16 2 -38 22 -33 c8 -20 40 -22 50 -6 c22 -8 44 8 40 30 c18 6 16 36 -6 42 z" fill="#fbf6e9" class="ink"/>
+    <!-- server -->
+    <rect x="776" y="120" width="84" height="112" rx="4" fill="#fbf6e9" class="ink"/>
+    <path d="M788 142 h60 M788 160 h60 M788 178 h60" class="ink" stroke-width="1.5"/>
+    <circle cx="842" cy="214" r="4" fill="#3f6b4f"/>
+    <!-- route -->
+    <path d="M215 174 H295" class="ink" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+    <path d="M442 174 H518" class="ink" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+    <path d="M700 174 H770" class="ink" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+    <!-- envelope -->
+    <g transform="translate(455 61) rotate(-4)">
+      <rect x="0" y="0" width="58" height="38" rx="2" fill="#f6e8b9" class="ink"/>
+      <path d="M2 3 L29 23 L56 3" class="red" stroke-width="1.6"/>
+      <text x="29" y="51" text-anchor="middle" class="hand" style="font-size:12px">пакет</text>
+    </g>
+    <!-- dns book -->
+    <g transform="translate(58 38) rotate(-2)">
+      <path d="M0 10 q28 -8 55 0 v42 q-28 -8 -55 0 z" fill="#e9f0d8" class="ink"/>
+      <path d="M55 10 q24 -8 42 0 v42 q-18 -8 -42 0" fill="#fbf6e9" class="ink"/>
+      <text x="18" y="30" class="mono" style="font-size:11px">DNS</text>
+    </g>
+    <path d="M162 62 C210 55 250 70 290 92" class="red" stroke-dasharray="4 5" marker-end="url(#arrow-red)"/>
+  </g>
+
+  <text x="135" y="264" text-anchor="middle" class="small">твой компьютер</text>
+  <text x="135" y="280" text-anchor="middle" class="mono">192.168.1.10</text>
+  <text x="370" y="242" text-anchor="middle" class="small">роутер · шлюз</text>
+  <text x="370" y="258" text-anchor="middle" class="mono">192.168.1.1</text>
+  <text x="614" y="242" text-anchor="middle" class="small">интернет · провайдер</text>
+  <text x="818" y="252" text-anchor="middle" class="small">сайт</text>
+  <text x="818" y="268" text-anchor="middle" class="mono">77.88.55.88</text>
+  <text x="214" y="108" class="hand" style="font-size:12px">имя → IP</text>
+  <text x="602" y="86" class="hand">пакет = кусочек данных</text>
+  <text x="452" y="302" class="hand">один маршрут, много маленьких пакетов</text>
+</svg>

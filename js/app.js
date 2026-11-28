@@ -410,6 +410,11 @@
             '<details class="step"><summary><span class="num">' + (i + 1) + '</span><span>' + fmt(s.h) + '</span><span class="plus">+</span></summary>' +
             '<div class="step-body">' + fmt(s.text) + '</div></details>'
           ).join('') + '</div>';
+      case 'diagram':
+        return '<figure class="lesson-figure">' +
+          '<img src="assets/diagrams/' + esc(b.name) + '.svg" alt="' + esc(b.alt || b.caption || 'Схема урока') + '">' +
+          (b.caption ? '<figcaption><span class="fig-mark">рис.</span> ' + fmt(b.caption) + '</figcaption>' : '') +
+        '</figure>';
       case 'practice':
         return '<div class="practice-box">' +
           '<div class="practice-box-head"><span class="pb-mark">+</span><h4>' + fmt(b.h || 'Сделай сам') + '</h4></div>' +

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="Маска подсети как линейка с блоками адресов">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#b23a2b" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:14px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:14px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#23262b}
+      .small{font-size:10.5px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="360" fill="#f7efd9"/>
+  <text x="55" y="35" class="hand">маска — это линейка: где сеть, где устройства</text>
+
+  <g filter="url(#rough)">
+    <rect x="58" y="55" width="94" height="40" fill="#e2ecea" class="ink"/>
+    <rect x="152" y="55" width="94" height="40" fill="#e2ecea" class="ink"/>
+    <rect x="246" y="55" width="94" height="40" fill="#e2ecea" class="ink"/>
+    <rect x="340" y="55" width="94" height="40" fill="#f4ddd7" class="ink"/>
+    <text x="105" y="81" text-anchor="middle" class="mono">192</text>
+    <text x="199" y="81" text-anchor="middle" class="mono">168</text>
+    <text x="293" y="81" text-anchor="middle" class="mono">1</text>
+    <text x="387" y="81" text-anchor="middle" class="mono">130</text>
+    <text x="456" y="80" class="mono" style="font-size:16px">/26</text>
+
+    <path d="M70 122 H820" class="ink" stroke-width="2"/>
+    <path d="M70 116 v12 M257 116 v12 M445 116 v12 M632 116 v12 M820 116 v12" class="ink"/>
+    <text x="70" y="150" text-anchor="middle" class="small">.0</text>
+    <text x="257" y="150" text-anchor="middle" class="small">.64</text>
+    <text x="445" y="150" text-anchor="middle" class="small">.128</text>
+    <text x="632" y="150" text-anchor="middle" class="small">.192</text>
+    <text x="820" y="150" text-anchor="middle" class="small">.256</text>
+
+    <rect x="445" y="168" width="187" height="46" fill="#f6e8b9" stroke="#b23a2b" stroke-width="2" stroke-dasharray="7 4"/>
+    <text x="538" y="196" text-anchor="middle" class="hand">адрес .130 здесь</text>
+    <path d="M538 160 V168" class="ink" marker-end="url(#arrow)" stroke="#b23a2b"/>
+
+    <rect x="55" y="245" width="250" height="66" fill="#fbf6e9" class="ink"/>
+    <text x="72" y="270" class="small">адрес сети</text>
+    <text x="72" y="293" class="mono" style="font-size:16px">192.168.1.128</text>
+
+    <rect x="325" y="245" width="250" height="66" fill="#fbf6e9" class="ink"/>
+    <text x="342" y="270" class="small">broadcast</text>
+    <text x="342" y="293" class="mono" style="font-size:16px">192.168.1.191</text>
+
+    <rect x="595" y="245" width="250" height="66" fill="#e9f0d8" class="ink"/>
+    <text x="612" y="270" class="small">хосты</text>
+    <text x="612" y="293" class="mono" style="font-size:14px">.129 – .190</text>
+  </g>
+
+  <text x="57" y="338" class="hand" style="font-size:13px">/26 = 64 адреса · шаг 64 · минус сеть и broadcast = 62 хоста</text>
+</svg>

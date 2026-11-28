@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Traceroute: TTL уменьшается на каждом роутере">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="21" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#23262b" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#b23a2b" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:14px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:14px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:12px;fill:#3f4246}
+      .small{font-size:10.5px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="300" fill="#f7efd9"/>
+  <text x="45" y="34" class="hand">traceroute: TTL 1, 2, 3… — и каждый роутер отвечает</text>
+
+  <g filter="url(#rough)">
+    <rect x="48" y="120" width="120" height="72" fill="#fbf6e9" class="ink"/>
+    <path d="M34 192 h148 l12 14 h-172 z" fill="#e5d6bd" class="ink"/>
+    <text x="108" y="220" text-anchor="middle" class="small">ты</text>
+
+    <g>
+      <rect x="245" y="128" width="82" height="54" rx="4" fill="#fbf6e9" class="ink"/>
+      <path d="M255 128 l-10 -22 M317 128 l10 -22" class="ink"/>
+      <text x="286" y="205" text-anchor="middle" class="small">роутер 1</text>
+      <text x="286" y="104" text-anchor="middle" class="mono" style="fill:#b23a2b">TTL 64→63</text>
+    </g>
+    <g>
+      <rect x="405" y="128" width="82" height="54" rx="4" fill="#fbf6e9" class="ink"/>
+      <path d="M415 128 l-10 -22 M477 128 l10 -22" class="ink"/>
+      <text x="446" y="205" text-anchor="middle" class="small">роутер 2</text>
+      <text x="446" y="104" text-anchor="middle" class="mono" style="fill:#b23a2b">TTL 63→62</text>
+    </g>
+    <g>
+      <rect x="565" y="128" width="82" height="54" rx="4" fill="#fbf6e9" class="ink"/>
+      <path d="M575 128 l-10 -22 M637 128 l10 -22" class="ink"/>
+      <text x="606" y="205" text-anchor="middle" class="small">роутер 3</text>
+      <text x="606" y="104" text-anchor="middle" class="mono" style="fill:#b23a2b">TTL 62→61</text>
+    </g>
+    <rect x="735" y="118" width="105" height="74" rx="3" fill="#e9f0d8" class="ink"/>
+    <text x="787" y="214" text-anchor="middle" class="small">сервер</text>
+    <text x="787" y="230" text-anchor="middle" class="mono">77.88.55.88</text>
+
+    <path d="M168 156 H238" class="ink" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <path d="M327 156 H398" class="ink" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <path d="M487 156 H558" class="ink" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <path d="M647 156 H728" class="ink" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+    <g transform="translate(300 58) rotate(-4)">
+      <rect x="0" y="0" width="46" height="30" fill="#f6e8b9" class="ink"/>
+      <path d="M2 2 L23 18 L44 2" class="ink" stroke-width="1.3"/>
+      <text x="23" y="45" text-anchor="middle" class="hand" style="font-size:11px">пакет</text>
+    </g>
+
+    <path d="M606 182 C570 250 420 250 300 220" stroke="#b23a2b" stroke-width="1.6" fill="none" stroke-dasharray="4 5" marker-end="url(#arrow-red)"/>
+    <text x="470" y="250" text-anchor="middle" class="hand" style="font-size:12px">«time exceeded» — TTL кончился</text>
+  </g>
+
+  <text x="450" y="285" text-anchor="middle" class="small">так трассировка узнаёт адреса всех промежуточных узлов</text>
+</svg>

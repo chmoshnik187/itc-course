@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="Порты как двери в доме компьютера">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#b23a2b" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:14px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:14px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:11px;fill:#3f4246}
+      .small{font-size:10.5px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="380" fill="#f7efd9"/>
+  <text x="45" y="36" class="hand">порт — это дверь, за которой ждёт программа</text>
+
+  <g filter="url(#rough)">
+    <!-- house -->
+    <path d="M220 115 L450 48 L680 115" fill="#fbf6e9" class="ink" stroke-width="2.2"/>
+    <rect x="238" y="112" width="424" height="208" fill="#fbf6e9" class="ink" stroke-width="2.2"/>
+    <rect x="415" y="72" width="70" height="28" fill="#f6e8b9" class="ink" stroke-width="1.4"/>
+    <text x="450" y="91" text-anchor="middle" class="mono">192.168.1.10</text>
+
+    <!-- doors -->
+    <g>
+      <rect x="270" y="205" width="72" height="115" rx="3" fill="#e2ecea" class="ink"/>
+      <circle cx="330" cy="263" r="3" fill="#23262b"/>
+      <text x="306" y="190" text-anchor="middle" class="mono" style="font-size:14px;fill:#b23a2b">22</text>
+      <text x="306" y="345" text-anchor="middle" class="small">SSH</text>
+    </g>
+    <g>
+      <rect x="362" y="205" width="72" height="115" rx="3" fill="#f6e8b9" class="ink"/>
+      <circle cx="422" cy="263" r="3" fill="#23262b"/>
+      <text x="398" y="190" text-anchor="middle" class="mono" style="font-size:14px;fill:#b23a2b">80</text>
+      <text x="398" y="345" text-anchor="middle" class="small">HTTP</text>
+    </g>
+    <g>
+      <rect x="454" y="205" width="72" height="115" rx="3" fill="#e9f0d8" class="ink"/>
+      <circle cx="514" cy="263" r="3" fill="#23262b"/>
+      <text x="490" y="190" text-anchor="middle" class="mono" style="font-size:14px;fill:#b23a2b">443</text>
+      <text x="490" y="345" text-anchor="middle" class="small">HTTPS</text>
+    </g>
+    <g>
+      <rect x="546" y="205" width="82" height="115" rx="3" fill="#f4ddd7" class="ink"/>
+      <circle cx="616" cy="263" r="3" fill="#23262b"/>
+      <text x="587" y="190" text-anchor="middle" class="mono" style="font-size:13px;fill:#b23a2b">3389</text>
+      <text x="587" y="345" text-anchor="middle" class="small">RDP</text>
+    </g>
+
+    <!-- user -->
+    <path d="M62 238 h56 v34 h-56 z" fill="#fbf6e9" class="ink"/>
+    <path d="M48 272 h84 l8 12 h-100 z" fill="#e5d6bd" class="ink"/>
+    <text x="90" y="300" text-anchor="middle" class="small">клиент</text>
+    <path d="M148 224 C190 214 220 196 270 196" stroke="#b23a2b" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <path d="M148 250 C200 250 230 250 362 250" stroke="#b23a2b" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <path d="M148 274 C230 296 300 295 454 295" stroke="#b23a2b" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  </g>
+
+  <text x="450" y="372" text-anchor="middle" class="hand" style="font-size:12px">один IP — много дверей; каждая ведёт к своей службе</text>
+  <text x="700" y="238" class="hand" style="font-size:12px">какая дверь</text>
+  <text x="700" y="256" class="hand" style="font-size:12px">открыта —</text>
+  <text x="700" y="274" class="hand" style="font-size:12px">такая служба</text>
+  <text x="700" y="292" class="hand" style="font-size:12px">и работает</text>
+</svg>

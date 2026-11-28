@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="TCP как телефонный разговор, UDP как открытка">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#23262b" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#23262b;font-size:14px}
+      .hand{font-family:'Segoe Print','Comic Sans MS',cursive;fill:#b23a2b;font-size:14px}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:12px;fill:#3f4246}
+      .small{font-size:11px;fill:#6f6659}
+      .ink{stroke:#23262b;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="900" height="360" fill="#f7efd9"/>
+  <path d="M450 44 V330" stroke="#23262b" stroke-width="1.2" stroke-dasharray="5 7" opacity=".4"/>
+
+  <!-- TCP -->
+  <g filter="url(#rough)">
+    <text x="45" y="45" class="hand" style="font-size:18px">TCP — телефонный разговор</text>
+    <path d="M96 106 c-28 0 -40 34 -18 50 l12 8 l-2 24 l24 -16 c10 2 18 -2 24 -8 c18 -18 8 -58 -18 -58 z" fill="#e2ecea" class="ink"/>
+    <path d="M130 118 c34 10 42 56 12 74 c-16 10 -34 2 -38 -10" class="ink" stroke-width="2.2"/>
+    <path d="M162 138 q24 12 24 34 q0 22 -24 34" class="ink" stroke-dasharray="4 5"/>
+    <circle cx="100" cy="128" r="2.5" fill="#23262b"/><circle cx="112" cy="132" r="2.5" fill="#23262b"/>
+    <path d="M178 108 h160" class="ink" marker-end="url(#arrow)"/>
+    <text x="258" y="98" text-anchor="middle" class="small">«алло?» → «да» → «принято»</text>
+    <text x="60" y="235" class="mono">файл · сайт · почта</text>
+    <text x="60" y="260" class="small">дошло целиком, по порядку</text>
+    <text x="60" y="284" class="small">потерялось — переспросим и дошлём</text>
+    <path d="M88 300 l10 10 l20 -24" class="ink" stroke="#3f6b4f" stroke-width="2.4"/>
+    <text x="132" y="305" class="hand" style="font-size:12px">надёжно</text>
+  </g>
+
+  <!-- UDP -->
+  <g filter="url(#rough)">
+    <text x="500" y="45" class="hand" style="font-size:18px">UDP — открытка</text>
+    <g transform="rotate(4 650 160)">
+      <rect x="540" y="95" width="220" height="135" fill="#fbf6e9" class="ink"/>
+      <path d="M542 98 L650 170 L758 98" class="ink" stroke-width="1.5"/>
+      <rect x="710" y="110" width="32" height="38" fill="#f4ddd7" class="ink" stroke-width="1.2"/>
+      <text x="726" y="134" text-anchor="middle" class="small">марка</text>
+      <path d="M565 200 h150 M565 214 h110" class="ink" stroke-width="1.2"/>
+    </g>
+    <path d="M500 265 C570 235 690 235 780 265" class="ink" stroke-dasharray="6 7" marker-end="url(#arrow)"/>
+    <text x="640" y="300" text-anchor="middle" class="small">видео · игра · DNS</text>
+    <text x="640" y="322" text-anchor="middle" class="small">быстро, без гарантий</text>
+    <text x="800" y="185" class="hand" style="font-size:12px">потерялось —</text>
+    <text x="800" y="203" class="hand" style="font-size:12px">никто не заметит</text>
+  </g>
+
+  <text x="55" y="340" class="small">TCP: сначала договорились, потом передаём</text>
+  <text x="500" y="340" class="small">UDP: бросил и полетел дальше</text>
+</svg>
