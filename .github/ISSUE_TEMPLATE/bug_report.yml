@@ -1,0 +1,53 @@
+name: Баг в приложении
+description: Что-то не запускается, падает или выглядит сломанным
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что сообщаешь о проблеме. Не прикладывай личные файлы и токены.
+  - type: input
+    id: version
+    attributes:
+      label: Версия приложения
+      description: Видна внизу левого меню или в свойствах exe.
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Версия Windows
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыл...
+        2. Нажал...
+        3. Увидел...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что должно было произойти
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что произошло на самом деле
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Скриншоты или логи
+      description: Перетащи изображения сюда. Не прикладывай progress.json, если там есть личные данные.
+    validations:
+      required: false

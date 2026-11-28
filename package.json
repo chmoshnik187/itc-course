@@ -1,0 +1,40 @@
+{
+  "name": "itc-course-desktop",
+  "productName": "Сети и Linux с нуля",
+  "version": "1.1.0",
+  "description": "Понятный офлайн-курс по сетям и Linux с локальным прогрессом",
+  "main": "main.js",
+  "author": "chmoshnik187",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chmoshnik187/itc-course.git"
+  },
+  "homepage": "https://github.com/chmoshnik187/itc-course#readme",
+  "bugs": {
+    "url": "https://github.com/chmoshnik187/itc-course/issues"
+  },
+  "keywords": [
+    "networking",
+    "linux",
+    "education",
+    "course",
+    "russian",
+    "electron",
+    "offline",
+    "beginner-friendly"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "electron . --test",
+    "package": "electron-packager . ITC-Course --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/icon.ico --asar --app-version=1.1.0 --ignore=\"^/(dist|node_modules)($|/)\""
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "@electron/packager": "20.3.1"
+  }
+}

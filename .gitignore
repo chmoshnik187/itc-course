@@ -1,0 +1,24 @@
+# Зависимости и сборка
+node_modules/
+dist/
+*.zip
+*.7z
+
+# Данные приложения и локальный прогресс
+progress.json
+progress.backup.json
+window.json
+*.lnk
+*.log
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Временные файлы
+*.tmp
+*.bak
+npm-debug.log*

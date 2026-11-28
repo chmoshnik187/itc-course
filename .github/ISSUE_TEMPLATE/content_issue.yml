@@ -1,0 +1,33 @@
+name: Ошибка в уроке
+description: Неточность, опечатка или непонятное объяснение
+title: "[Content]: "
+labels: ["content"]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Урок или раздел
+      placeholder: "Урок 2 — IP-адреса, маски и подсети"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что не так
+      description: Опиши, что именно смущает или кажется неверным.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Как сделать понятнее
+      description: Предложи формулировку, аналогию или пример.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверка
+      options:
+        - label: Я проверил(а), что это не обсуждалось в существующих issue
+          required: true
