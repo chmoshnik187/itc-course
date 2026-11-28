@@ -1,0 +1,3 @@
+# itc-course
+
+Initializing repository...
